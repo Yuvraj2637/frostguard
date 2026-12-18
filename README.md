@@ -1,5 +1,7 @@
 # FrostGuard — Smart Winter Heating & Energy Saver
 
+**Live Demo:** https://frostguard-alpha.vercel.app/
+
 Built for **WeMakeDevs AWS Winter Hacks (Dec 17–20, 2026)** by **Team Desiyai**.
 
 FrostGuard helps households cut winter heating electricity bills without sacrificing comfort. Upload a winter utility bill (or test with 1-click regional samples), fetch a live 7-day cold-weather forecast, and generate a personalized room-by-room heating schedule, insulation quick-wins, and cold-snap alerts.
