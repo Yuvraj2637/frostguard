@@ -1,0 +1,39 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Transform: AWS::Serverless-2016-10-31
+Description: FrostGuard - Smart Winter Heating & Energy Saver (AWS Winter Hacks)
+
+Parameters:
+  BedrockModelId:
+    Type: String
+    Default: us.amazon.nova-lite-v1:0
+
+Resources:
+  BillsBucket:
+    Type: AWS::S3::Bucket
+    Properties:
+      BucketName: !Sub frostguard-bills-${AWS::AccountId}-${AWS::Region}
+
+  ProfilesTable:
+    Type: AWS::DynamoDB::Table
+    Properties:
+      TableName: FrostGuardProfiles
+      BillingMode: PAY_PER_REQUEST
+      AttributeDefinitions:
+        - AttributeName: id
+          AttributeType: S
+      KeySchema:
+        - AttributeName: id
+          KeyType: HASH
+
+  ColdSnapTopic:
+    Type: AWS::SNS::Topic
+    Properties:
+      TopicName: FrostGuardColdSnapAlerts
+
+Outputs:
+  BillsBucketName:
+    Value: !Ref BillsBucket
+  ProfilesTableName:
+    Value: !Ref ProfilesTable
+  ColdSnapTopicArn:
+    Value: !Ref ColdSnapTopic
